@@ -1,0 +1,230 @@
+{
+  "metadata": {
+    "name": "RNAFold Explorer simplified nearest-neighbour parameter set",
+    "units": "kcal/mol (free energy change, delta G at 37 degrees C, 1 M NaCl)",
+    "description": "A SUBSET of the Turner 2004 RNA nearest-neighbour parameters, used by a simplified Zuker-style energy model. Terms not listed here (terminal mismatches, dangling ends, special hairpin loops, 1x1/1x2/2x2 internal-loop tables, coaxial stacking, special GU contexts) are NOT modelled.",
+    "status_legend": {
+      "published": "Value transcribed from the cited Turner 2004 source.",
+      "published_prediction_value": "Turner 2004 lists a different measured value but recommends this value for structure prediction.",
+      "approximate": "Educational approximation chosen for this project; NOT a Turner 2004 value."
+    },
+    "references": [
+      "Xia T. et al. (1998) Biochemistry 37:14719-14735 (Watson-Crick stacking).",
+      "Mathews D.H. et al. (2004) PNAS 101:7287-7292 (Turner 2004 loop parameters).",
+      "NNDB Turner 2004: https://rna.urmc.rochester.edu/NNDB/turner04/",
+      "Loop initiation table: https://rna.urmc.rochester.edu/NNDB/parameter_tables/turner_2004_rnastructure/turner_2004_loop_dg.txt"
+    ]
+  },
+  "constants": {
+    "gas_constant_kcal_per_mol_K": 0.0019872,
+    "temperature_K": 310.15
+  },
+  "stacking": {
+    "description": "Key 'XY/AB' means 5'-XY-3' paired with 3'-AB-5': outer pair X-A, inner (adjacent) pair Y-B. Symmetric equivalents are generated automatically by the loader.",
+    "source": "NNDB Turner 2004 Watson-Crick helices (wc-parameters.html) and GU pairs (gu-parameters.html)",
+    "status": "published",
+    "values": {
+      "AA/UU": -0.93,
+      "AU/UA": -1.1,
+      "UA/AU": -1.33,
+      "CU/GA": -2.08,
+      "CA/GU": -2.11,
+      "GU/CA": -2.24,
+      "GA/CU": -2.35,
+      "CG/GC": -2.36,
+      "GG/CC": -3.26,
+      "GC/CG": -3.42,
+      "AG/UU": -0.55,
+      "AU/UG": -1.36,
+      "CG/GU": -1.41,
+      "CU/GG": -2.11,
+      "GG/CU": -1.53,
+      "GU/CG": -2.51,
+      "GA/UU": -1.27,
+      "GG/UU": -0.5,
+      "GU/UG": 1.29,
+      "UG/AU": -1.0,
+      "UG/GU": 0.3
+    },
+    "notes": [
+      "GG/UU: measured +0.47 kcal/mol with a large error; Turner 2004 recommends -0.5 kcal/mol for structure prediction (status: published_prediction_value).",
+      "The special context 5'GGUC3'/3'CUGG5' (-4.12 kcal/mol for three stacks) is NOT modelled."
+    ]
+  },
+  "terminal_au_gu_penalty": {
+    "value": 0.45,
+    "description": "Added for every A-U or G-U pair that ends a helix (exterior loop, multiloop, hairpin, bulges of 2 or more nt). Not added next to a 1-nt bulge (the stack continues) or inside internal loops (replaced by the internal-loop AU/GU closure term).",
+    "source": "NNDB Turner 2004 (per AU end / per GU end)",
+    "status": "published"
+  },
+  "hairpin_initiation": {
+    "description": "Loop initiation by number of unpaired nucleotides. Minimum hairpin size is 3.",
+    "source": "Mathews et al. 2004 PNAS Table 1 (sizes 3-9); turner_2004_loop_dg.txt (sizes 10-30)",
+    "status": "published",
+    "values": {
+      "3": 5.4,
+      "4": 5.6,
+      "5": 5.7,
+      "6": 5.4,
+      "7": 6.0,
+      "8": 5.5,
+      "9": 6.4,
+      "10": 6.5,
+      "11": 6.6,
+      "12": 6.7,
+      "13": 6.8,
+      "14": 6.9,
+      "15": 6.9,
+      "16": 7.0,
+      "17": 7.1,
+      "18": 7.1,
+      "19": 7.2,
+      "20": 7.2,
+      "21": 7.3,
+      "22": 7.3,
+      "23": 7.4,
+      "24": 7.4,
+      "25": 7.5,
+      "26": 7.5,
+      "27": 7.5,
+      "28": 7.6,
+      "29": 7.6,
+      "30": 7.7
+    },
+    "extrapolation": {
+      "formula": "dG(n) = dG(9) + 1.75 * R * T * ln(n / 9), used for n > 30",
+      "reference_size": 9,
+      "rt_multiplier": 1.75
+    }
+  },
+  "bulge_initiation": {
+    "description": "Bulge initiation by number of unpaired nucleotides. A 1-nt bulge also receives the stacking energy of its two closing pairs.",
+    "source": "turner_2004_loop_dg.txt; equations from NNDB Turner 2004 bulge.html",
+    "status": "published",
+    "values": {
+      "1": 3.8,
+      "2": 2.8,
+      "3": 3.2,
+      "4": 3.6,
+      "5": 4.0,
+      "6": 4.4,
+      "7": 4.6,
+      "8": 4.7,
+      "9": 4.8,
+      "10": 4.9,
+      "11": 5.0,
+      "12": 5.1,
+      "13": 5.2,
+      "14": 5.3,
+      "15": 5.4,
+      "16": 5.4,
+      "17": 5.5,
+      "18": 5.5,
+      "19": 5.6,
+      "20": 5.7,
+      "21": 5.7,
+      "22": 5.8,
+      "23": 5.8,
+      "24": 5.8,
+      "25": 5.9,
+      "26": 5.9,
+      "27": 6.0,
+      "28": 6.0,
+      "29": 6.0,
+      "30": 6.1
+    },
+    "extrapolation": {
+      "formula": "dG(n) = dG(6) + 1.75 * R * T * ln(n / 6), used for n > 30",
+      "reference_size": 6,
+      "rt_multiplier": 1.75
+    },
+    "not_modelled": [
+      "special C bulge bonus",
+      "RT ln(number of states) degeneracy term"
+    ]
+  },
+  "internal_initiation": {
+    "description": "Generic internal-loop initiation by total number of unpaired nucleotides (both sides).",
+    "source": "turner_2004_loop_dg.txt; NNDB Turner 2004 internal-parameters.html",
+    "status": "published",
+    "values": {
+      "4": 1.1,
+      "5": 2.0,
+      "6": 2.0,
+      "7": 2.1,
+      "8": 2.3,
+      "9": 2.4,
+      "10": 2.5,
+      "11": 2.6,
+      "12": 2.7,
+      "13": 2.8,
+      "14": 2.9,
+      "15": 2.9,
+      "16": 3.0,
+      "17": 3.1,
+      "18": 3.1,
+      "19": 3.2,
+      "20": 3.3,
+      "21": 3.3,
+      "22": 3.4,
+      "23": 3.4,
+      "24": 3.5,
+      "25": 3.5,
+      "26": 3.5,
+      "27": 3.6,
+      "28": 3.6,
+      "29": 3.7,
+      "30": 3.7
+    },
+    "small_loops_approximation": {
+      "status": "approximate",
+      "values": {
+        "2": 1.1,
+        "3": 1.1
+      },
+      "note": "Turner 2004 treats 1x1 (n=2) and 1x2 (n=3) internal loops with sequence-specific lookup tables that are not implemented here. As an educational approximation this project uses the n=4 initiation value (1.1) for these sizes."
+    },
+    "extrapolation": {
+      "formula": "dG(n) = dG(6) + 1.08 * ln(n / 6), used for n > 30",
+      "reference_size": 6,
+      "multiplier": 1.08
+    },
+    "not_modelled": [
+      "first-mismatch bonuses (2x3 and other loops)"
+    ]
+  },
+  "internal_asymmetry_per_nt": {
+    "value": 0.6,
+    "description": "Multiplied by |n1 - n2|, the difference between the unpaired nucleotides on the two sides of the loop.",
+    "source": "NNDB Turner 2004 internal-parameters.html",
+    "status": "published"
+  },
+  "internal_au_gu_closure": {
+    "value": 0.7,
+    "description": "Added per A-U or G-U closing pair of an internal loop (replaces the terminal AU/GU penalty there).",
+    "source": "NNDB Turner 2004 internal loop parameters",
+    "status": "published"
+  },
+  "multiloop": {
+    "description": "Linear multiloop model: dG = a + b * (unpaired nt in loop) + c * (number of helices, including the closing helix). Terminal AU/GU penalties are added for each helix end in the loop.",
+    "a": 3.4,
+    "b": 0.0,
+    "c": 0.4,
+    "status": "approximate; Turner 2004 reference values verified and recorded, not implemented",
+    "note": "The project model uses the classic linear multiloop values a = 3.4, b = 0.0, c = 0.4 (approximate; not Turner 2004). The Turner 2004 reference values are recorded below for comparison and are NOT used in the calculations, because the Turner 2004 model depends on loop asymmetry, which the dynamic programme cannot evaluate without extra state. The Turner 2004 stacking term (dangling ends, terminal mismatches, coaxial stacks) is also not modelled here.",
+    "turner_2004_reference": {
+      "form": "dG(initiation) = a + b * average_asymmetry + c * number_of_branching_helices",
+      "average_asymmetry": "min(2.0, mean over helices of |unpaired nt on one side - unpaired nt on the other side|)",
+      "a_kcal_per_mol": 9.25,
+      "b_kcal_per_mol": 0.91,
+      "c_kcal_per_mol": -0.63,
+      "source": "NNDB Turner 2004 multibranch loops worked example (https://rna.urmc.rochester.edu/NNDB/rna_2004/rna_2004_multibranch_loops.html); the same numbers appear on the NNDB m6A-2022 multibranch page (https://rna.urmc.rochester.edu/NNDB/m6a_2022/m6a_2022_multibranch_loops.html)",
+      "implemented": false
+    }
+  },
+  "model_settings": {
+    "min_hairpin_size": 3,
+    "max_internal_loop_size": 30,
+    "note": "Bulge and internal loops with more than 30 unpaired nucleotides are not considered by the dynamic programming (same bound as ViennaRNA's default). The energy evaluator can still score larger loops using the extrapolation formulas."
+  }
+}
